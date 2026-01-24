@@ -1,0 +1,6 @@
+:root { font-family: system-ui, sans-serif; }
+.layout { padding: 16px; }
+.header { margin-bottom: 16px; }
+.nav { display: flex; gap: 12px; flex-wrap: wrap; }
+.content { padding: 12px; border: 1px solid #ddd; border-radius: 8px; }
+.muted { opacity: 0.7; }
