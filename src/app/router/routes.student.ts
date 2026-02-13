@@ -9,6 +9,7 @@ export const studentRoutes = [
     path: '/student',
     component: AppLayout,
     beforeEnter: requireRole('Student'),
+    redirect: '/student/dashboard',
     children: [
       { path: 'dashboard', component: StudentDashboardView },
       { path: 'attendance', component: StudentAttendanceStatsView },

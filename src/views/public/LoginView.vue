@@ -1,15 +1,25 @@
 <script setup lang="ts">
   import { ref } from 'vue';
   import { useAuthStore } from '@/stores/auth.store.ts';
+  import { useRouter } from 'vue-router'
+
 
   const authStore = useAuthStore();
   const loginName = ref('');
   const password = ref('');
   const showPassword = ref(false);
+  const router = useRouter()
 
-  function onSubmit(){
-    authStore.login(loginName.value, password.value);
-  
+
+  async function onSubmit(){
+    await authStore.login(loginName.value, password.value);
+    if (authStore.role === 'Student') {
+    router.replace('/student')
+  }
+
+  if (authStore.role === 'Teacher') {
+    router.replace('/teacher')
+  }
   }
 </script>
 
